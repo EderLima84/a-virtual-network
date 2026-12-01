@@ -8,6 +8,13 @@
       "when": 1796138510739,
       "tag": "0000_initialize_social_network_cloud",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796138945337,
+      "tag": "0001_scope_selected_social_read_policies",
+      "breakpoints": true
     }
   ]
 }

@@ -451,6 +451,7 @@ export type Database = {
           description: string
           end_date: string
           id: string
+          is_published: boolean
           position: string
           start_date: string
           status: string
@@ -462,6 +463,7 @@ export type Database = {
           description: string
           end_date: string
           id?: string
+          is_published?: boolean
           position: string
           start_date: string
           status?: string
@@ -472,6 +474,7 @@ export type Database = {
           description?: string
           end_date?: string
           id?: string
+          is_published?: boolean
           position?: string
           start_date?: string
           status?: string
@@ -1436,6 +1439,8 @@ export type Database = {
           user_id: string
         }[]
       }
+      can_read_social_owner: { Args: { owner_id: string }; Returns: boolean }
+      can_read_social_posts: { Args: { owner_id: string }; Returns: boolean }
       has_role: { Args: { _role: string; _user_id: string }; Returns: boolean }
       is_blocked: {
         Args: { checker_id: string; target_id: string }

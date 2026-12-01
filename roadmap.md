@@ -1,0 +1,4 @@
+- [x] Load and scope the 22 selected security findings.
+- [x] Replace only their unrestricted read policies with audience checks.
+- [x] Verify access rules with 28 passing tests and a clean selected-findings rescan.
+- [x] Confirm all 22 selected findings resolved and submit their status updates.
