@@ -40,7 +40,7 @@ export default function StoryViewer({ storyGroup, onClose }: StoryViewerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
-  const progressInterval = useRef<NodeJS.Timeout | null>(null);
+  const progressInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const currentStory = storyGroup.stories[currentIndex];
   const STORY_DURATION = 5000; // 5 seconds
 

@@ -1,0 +1,2 @@
+## Cloud schema
+- Keep the Cloud schema aligned with the existing social-network queries and regenerate client types through migrations; empty generated types must not be patched with invented declarations.
