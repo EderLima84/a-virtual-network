@@ -32,6 +32,8 @@ import { CommentDialog } from "@/components/CommentDialog";
 import Stories from "@/components/Stories";
 import { PortellaReactions, ReactionType } from "@/components/PortellaReactions";
 import { CitizenBadge, BadgeType } from "@/components/CitizenBadge";
+import { SocialAvatar } from "@/components/SocialAvatar";
+import { Globe, ChevronDown } from "lucide-react";
 
 type Post = Tables<"posts"> & {
   profiles: Tables<"profiles">;
@@ -102,6 +104,7 @@ const Feed = () => {
   const [uploadingImage, setUploadingImage] = useState(false);
   const [commentDialogPostId, setCommentDialogPostId] = useState<string | null>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const [popularFirst, setPopularFirst] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -313,7 +316,7 @@ const Feed = () => {
       if (imageInputRef.current) {
         imageInputRef.current.value = "";
       }
-      toast.success("✨ Post criado! +2 pontos de cidadania");
+      toast.success("Publicação compartilhada na sua praça!");
       loadPosts();
     } catch (error) {
       console.error("Erro ao criar post:", error);
@@ -369,7 +372,7 @@ const Feed = () => {
   };
 
   const sharePost = (postId: string) => {
-    const url = `${window.location.origin}/feed?post=${postId}`;
+    const url = `${window.location.origin}/dashboard?post=${postId}`;
     navigator.clipboard.writeText(url);
     toast.success("Link copiado para a área de transferência!");
   };
@@ -389,381 +392,30 @@ const Feed = () => {
     return <Navigate to="/auth" replace />;
   }
 
-  const greeting = getGreeting();
+  const visiblePosts = popularFirst ? [...posts].sort((a, b) => (b.likes_count || 0) - (a.likes_count || 0)) : posts;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/5 py-8">
-      <div className="container mx-auto px-4">
-        {/* Boletim da Cidade */}
-        <Card className="mb-6 bg-gradient-to-r from-primary/10 via-accent/10 to-secondary/10 border-primary/30">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3 mb-2">
-              <greeting.icon className="w-6 h-6 text-primary" />
-              <h2 className="text-xl font-bold">{greeting.text}</h2>
-            </div>
-            <p className="text-sm text-muted-foreground mb-4">{greeting.message}</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              <div className="flex items-center gap-2 bg-background/50 rounded-lg p-3">
-                <Users className="w-4 h-4 text-green-500" />
-                <span><strong>{onlineUsers.length}</strong> cidadãos online agora</span>
-              </div>
-              <div className="flex items-center gap-2 bg-background/50 rounded-lg p-3">
-                <MessageCircle className="w-4 h-4 text-blue-500" />
-                <span><strong>{posts.length}</strong> conversas na praça</span>
-              </div>
-              <div className="flex items-center gap-2 bg-background/50 rounded-lg p-3">
-                <Trophy className="w-4 h-4 text-amber-500" />
-                <span>Ranking atualizado hoje</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Stories Section */}
-        <Card className="bg-card/95 backdrop-blur-sm border-primary/20">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5" />
-              Luzes da Cidade
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Stories />
-          </CardContent>
-        </Card>
-
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-6">
-              <Card className="bg-card/95 backdrop-blur-sm border-primary/20">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Users className="w-5 h-5" />
-                    Cidadãos Online
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {onlineUsers.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">Ninguém online no momento.</p>
-                  ) : (
-                    <ul className="space-y-2">
-                      {onlineUsers.map((presence) => (
-                        <li key={`${presence.user_id}-${presence.presence_ref || ''}`}>
-                          <Link to={`/profile/${presence.username}`} className="flex items-center gap-3 hover:bg-primary/10 p-2 rounded-lg transition-all hover:scale-105">
-                            <div className="relative">
-                              <div className="w-10 h-10 rounded-full bg-gradient-orkut flex items-center justify-center text-white font-bold shadow-md">
-                                {presence.display_name.charAt(0).toUpperCase()}
-                              </div>
-                              <span className="absolute -bottom-0.5 -right-0.5 block h-3 w-3 rounded-full bg-green-500 ring-2 ring-background animate-pulse" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="font-semibold text-sm truncate">{presence.display_name}</p>
-                              <p className="text-xs text-muted-foreground">@{presence.username}</p>
-                            </div>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-          </aside>
-
-          <main className="lg:col-span-2">
-            {/* Coreto Digital */}
-            <Card className="p-6 mb-8 shadow-elevated border-2 border-primary/30 bg-gradient-to-br from-card/95 to-secondary/5 backdrop-blur-sm">
-              <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-gradient-orkut rounded-full flex items-center justify-center shadow-glow">
-              <TrendingUp className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                Coreto Digital
-              </h2>
-              <p className="text-xs text-muted-foreground">O pulso da cidade em tempo real</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-gradient-to-br from-pink-500/10 to-pink-600/5 rounded-lg p-4 hover:from-pink-500/20 hover:to-pink-600/10 transition-all border border-pink-500/20 hover:border-pink-500/40">
-              <div className="flex items-center gap-2 mb-2">
-                <Cake className="w-5 h-5 text-pink-500" />
-                <p className="font-semibold text-sm">Aniversariantes</p>
-              </div>
-              <p className="text-xs text-muted-foreground">0 pessoas fazendo aniversário hoje 🎂</p>
-            </div>
-            <div className="bg-gradient-to-br from-amber-500/10 to-amber-600/5 rounded-lg p-4 hover:from-amber-500/20 hover:to-amber-600/10 transition-all border border-amber-500/20 hover:border-amber-500/40">
-              <div className="flex items-center gap-2 mb-2">
-                <Trophy className="w-5 h-5 text-amber-500" />
-                <p className="font-semibold text-sm">Conquistas</p>
-              </div>
-              <p className="text-xs text-muted-foreground">Nenhuma conquista recente 🏆</p>
-            </div>
-            <div className="bg-gradient-to-br from-blue-500/10 to-blue-600/5 rounded-lg p-4 hover:from-blue-500/20 hover:to-blue-600/10 transition-all border border-blue-500/20 hover:border-blue-500/40">
-              <div className="flex items-center gap-2 mb-2">
-                <Flame className="w-5 h-5 text-orange-500" />
-                <p className="font-semibold text-sm">Em Alta</p>
-              </div>
-              <p className="text-xs text-muted-foreground">Seja o primeiro a postar! 🔥</p>
-            </div>
-          </div>
-        </Card>
-
-        {/* Criar Post */}
-        <Card className="p-6 mb-8 shadow-elevated bg-gradient-to-br from-card/95 to-primary/5 backdrop-blur-sm rounded-xl border-2 border-primary/20 hover:border-primary/40 transition-all">
-          <div className="flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5 text-primary" />
-            <h3 className="font-semibold text-lg bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              O que está acontecendo na praça?
-            </h3>
-          </div>
-          <Textarea
-            placeholder="Compartilhe algo com a comunidade... 🌾"
-            value={newPostContent}
-            onChange={(e) => setNewPostContent(e.target.value)}
-            className="mb-4 min-h-[100px] border-primary/30 focus:border-primary/60"
-          />
-          
-          {imagePreview && (
-            <div className="relative mb-4 bg-muted rounded-lg">
-              <img 
-                src={imagePreview} 
-                alt="Preview" 
-                className="max-h-96 rounded-lg object-contain w-full"
-              />
-              <Button
-                variant="destructive"
-                size="icon"
-                className="absolute top-2 right-2"
-                onClick={removeImage}
-              >
-                <X className="w-4 h-4" />
-              </Button>
-            </div>
-          )}
-
-          <div className="flex justify-between items-center">
-            <div className="flex gap-2">
-              <input
-                ref={imageInputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handleImageSelect}
-              />
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={() => imageInputRef.current?.click()}
-                disabled={uploadingImage}
-              >
-                {uploadingImage ? (
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                ) : (
-                  <ImageIcon className="w-4 h-4 mr-2" />
-                )}
-                Foto
-              </Button>
-            </div>
-            <Button
-              onClick={createPost}
-              disabled={(!newPostContent.trim() && !newPostImage) || submitting || uploadingImage}
-              className="bg-gradient-orkut hover:opacity-90 shadow-md hover:shadow-glow transition-all"
-            >
-              {submitting ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              ) : (
-                <Send className="w-4 h-4 mr-2" />
-              )}
-              Publicar na Praça
-            </Button>
-          </div>
-        </Card>
-
-        {/* Feed de Posts */}
-        <div className="space-y-6">
-          {loadingPosts ? (
-            <Card className="p-8 text-center">
-              <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-              <p className="text-muted-foreground">Carregando posts...</p>
-            </Card>
-          ) : posts.length === 0 ? (
-            <Card className="p-8 text-center">
-              <p className="text-muted-foreground">
-                Nenhum post ainda. Seja o primeiro a compartilhar algo!
-              </p>
-            </Card>
-          ) : (
-            posts.map((post) => (
-              <Card key={post.id} className="p-6 shadow-card hover:shadow-elevated transition-all bg-card/95 backdrop-blur-sm rounded-xl border-l-4 border-l-primary/30">
-                <div className="flex items-start gap-4">
-                  <Link to={`/profile/${post.profiles.username}`}>
-                    <div className="w-12 h-12 rounded-full bg-gradient-orkut flex items-center justify-center text-white font-bold flex-shrink-0 hover:scale-110 transition-transform shadow-md">
-                      {post.profiles.display_name.charAt(0).toUpperCase()}
-                    </div>
-                  </Link>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-2 flex-wrap">
-                      <Link to={`/profile/${post.profiles.username}`} className="hover:underline">
-                        <h4 className="font-semibold">{post.profiles.display_name}</h4>
-                      </Link>
-                      <span className="text-xs text-muted-foreground">
-                        @{post.profiles.username}
-                      </span>
-                      <CitizenBadge type={post.badge || getRandomBadge()} size="sm" />
-                    </div>
-                    <div className="flex items-center gap-2 mb-3 text-xs text-muted-foreground">
-                      <span>{getTimeAgo(post.created_at!)}</span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <TrendingUp className="w-3 h-3" />
-                        na Praça Central
-                      </span>
-                    </div>
-                    
-                    {post.content && (
-                      <p className="text-foreground mb-4 whitespace-pre-wrap break-words">{post.content}</p>
-                    )}
-                    
-                    {post.image_url && (
-                      <div className="bg-muted rounded-lg mb-4">
-                        <img 
-                          src={post.image_url} 
-                          alt="Post image" 
-                          className="rounded-lg max-h-[500px] w-full object-contain"
-                        />
-                      </div>
-                    )}
-                    
-                    {/* Interações */}
-                    <div className="space-y-3 pt-4 border-t">
-                      <PortellaReactions 
-                        postId={post.id}
-                        selectedReaction={post.user_reaction}
-                        onReact={(type) => {
-                          toast.success(`Reagiu com ${type}!`);
-                        }}
-                      />
-                      
-                      <div className="flex items-center gap-4">
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="gap-2 hover:scale-110 transition-transform"
-                          onClick={() => setCommentDialogPostId(post.id)}
-                        >
-                          <MessageCircle className="w-4 h-4" />
-                          <span className="text-sm">{post.comments_count || 0} conversas</span>
-                        </Button>
-
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="gap-2 hover:scale-110 transition-transform"
-                          onClick={() => sharePost(post.id)}
-                        >
-                          <Share2 className="w-4 h-4" />
-                          <span className="text-sm">Compartilhar</span>
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-            ))
-          )}
-        </div>
-          </main>
-
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-6">
-              <Card className="bg-card/95 backdrop-blur-sm border-primary/20 shadow-elevated">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Trophy className="w-5 h-5 text-amber-500" />
-                    Ranking da Semana
-                  </CardTitle>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    🏆 Os mais ativos da Cidade Portella
-                  </p>
-                </CardHeader>
-                <CardContent>
-                  {loadingRanking ? (
-                    <p className="text-sm text-muted-foreground">Carregando...</p>
-                  ) : ranking.length === 0 ? (
-                    <div className="text-center py-4">
-                      <Trophy className="w-12 h-12 text-muted-foreground/30 mx-auto mb-2" />
-                      <p className="text-sm text-muted-foreground">Ninguém no ranking ainda.</p>
-                      <p className="text-xs text-muted-foreground mt-1">Seja o primeiro a ganhar pontos!</p>
-                    </div>
-                  ) : (
-                    <ul className="space-y-3">
-                      {ranking.map((entry, index) => {
-                        const profile = rankingProfiles[entry.user_id];
-                        if (!profile) return null;
-                        const podiumColors = ['from-amber-400 to-amber-600', 'from-slate-300 to-slate-500', 'from-amber-600 to-amber-800'];
-                        return (
-                          <li key={entry.user_id} className={`flex items-center gap-3 p-2 rounded-lg transition-all hover:bg-primary/5 ${index < 3 ? 'bg-gradient-to-r ' + podiumColors[index] + ' bg-opacity-10' : ''}`}>
-                            <span className={`font-bold text-lg flex items-center justify-center w-8 h-8 rounded-full ${index === 0 ? 'bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-glow' : index === 1 ? 'bg-gradient-to-br from-slate-300 to-slate-500 text-white' : index === 2 ? 'bg-gradient-to-br from-amber-600 to-amber-800 text-white' : 'bg-muted text-muted-foreground'}`}>
-                              {index < 3 ? <Trophy className="w-4 h-4" /> : index + 1}
-                            </span>
-                            <div className="w-10 h-10 rounded-full bg-gradient-orkut flex items-center justify-center text-white font-bold text-sm shadow-md">
-                              {profile.display_name.charAt(0).toUpperCase()}
-                            </div>
-                            <div className="flex-1">
-                              <p className="font-semibold text-sm truncate">{profile.display_name}</p>
-                              <div className="flex items-center gap-2">
-                                <p className="text-xs text-muted-foreground">{entry.score} pontos</p>
-                                {index === 0 && <span className="text-xs">⭐ Estrela da Semana</span>}
-                              </div>
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </CardContent>
-              </Card>
-              <Card className="bg-card/95 backdrop-blur-sm border-primary/20 shadow-elevated">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Megaphone className="w-5 h-5 text-primary" />
-                    Mural da Cidade
-                  </CardTitle>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    📢 Avisos e novidades oficiais
-                  </p>
-                </CardHeader>
-                <CardContent>
-                  {loadingAnnouncements ? (
-                    <p className="text-sm text-muted-foreground">Carregando...</p>
-                  ) : announcements.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">Nenhum anúncio no momento.</p>
-                  ) : (
-                    <ul className="space-y-4">
-                      {announcements.map((announcement) => (
-                        <li key={announcement.id} className="border-l-4 border-primary pl-4">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Megaphone className="w-4 h-4 text-primary" />
-                            <h4 className="font-semibold text-sm">{announcement.title}</h4>
-                          </div>
-                          <p className="text-xs text-muted-foreground">{announcement.content}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-          </aside>
-        </div>
+    <div>
+      <section className="mb-5">
+        <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold">Momentos <span className="text-accent">✦</span></h2><span className="social-caption">Um pouquinho de cada dia</span></div>
+        <Stories />
+      </section>
+      <section className="social-panel mb-5 p-4">
+        <div className="flex items-start gap-3"><SocialAvatar name={user.user_metadata?.display_name || 'Você'} src={user.user_metadata?.avatar_url} /><Textarea aria-label="Sua publicação" placeholder="O que você quer compartilhar, visse?" value={newPostContent} onChange={e => setNewPostContent(e.target.value)} className="min-h-[76px] flex-1 resize-none border-0 bg-muted text-[13px] shadow-none" /></div>
+        {imagePreview && <div className="relative mt-4"><img src={imagePreview} alt="Foto selecionada para publicação" className="max-h-80 w-full rounded-md object-contain" /><Button variant="destructive" size="icon" aria-label="Remover foto" className="absolute right-2 top-2" onClick={removeImage}><X className="h-4 w-4" /></Button></div>}
+        <div className="mt-4 flex items-center justify-between border-t pt-3"><input ref={imageInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageSelect} /><Button variant="ghost" size="sm" onClick={() => imageInputRef.current?.click()} disabled={uploadingImage} className="gap-2 text-xs text-muted-foreground">{uploadingImage ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImageIcon className="h-4 w-4 text-primary" />}Foto</Button><Button size="sm" onClick={createPost} disabled={(!newPostContent.trim() && !newPostImage) || submitting || uploadingImage} className="gap-2 text-xs">{submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}Publicar</Button></div>
+      </section>
+      <div className="mb-4 flex items-center justify-between"><h2 className="text-sm font-bold">Na sua praça</h2><Button variant="ghost" size="sm" className="h-7 gap-2 px-0 text-[11px] font-normal text-muted-foreground" onClick={() => setPopularFirst(!popularFirst)}>{popularFirst ? 'Mais curtidas' : 'Mais recentes'}<ChevronDown className="h-3 w-3" /></Button></div>
+      <div className="space-y-5">
+        {loadingPosts ? <div className="social-panel p-10 text-center text-muted-foreground"><Loader2 className="mx-auto mb-3 h-6 w-6 animate-spin" />Carregando a praça...</div> : !posts.length ? <div className="social-panel px-6 py-12 text-center"><MessageCircle className="mx-auto mb-3 h-8 w-8 text-primary" /><h3 className="mb-2 font-bold">A conversa começa com você.</h3><p className="text-xs text-muted-foreground">Compartilhe uma foto, uma lembrança ou um bom dia.</p></div> : visiblePosts.map(post => (
+          <article key={post.id} className="social-panel overflow-hidden">
+            <div className="p-5 pb-4"><div className="flex items-center gap-3"><Link to={`/profile/${post.user_id}`}><SocialAvatar name={post.profiles?.display_name || 'Portellano'} src={post.profiles?.avatar_url} /></Link><div className="min-w-0"><Link to={`/profile/${post.user_id}`} className="text-[13px] font-bold hover:text-primary">{post.profiles?.display_name || 'Portellano'}</Link><p className="social-caption mt-0.5 flex items-center gap-1.5">{getTimeAgo(post.created_at || new Date().toISOString())}<span>·</span><Globe className="h-3 w-3" /></p></div></div>{post.content && <p className="mt-4 whitespace-pre-wrap break-words text-[13px] leading-relaxed">{post.content}</p>}</div>
+            {post.image_url && <img src={post.image_url} alt="Foto da publicação" className="max-h-[500px] w-full object-contain" />}
+            <div className="px-5 py-3"><div className="mb-2 flex justify-between text-[11px] text-muted-foreground"><span className="flex items-center gap-1.5"><Heart className="h-3.5 w-3.5 text-accent" />{post.likes_count || 0} curtidas</span><span>{post.comments_count || 0} comentários</span></div><div className="flex justify-between border-t pt-2"><Button variant="ghost" size="sm" className={`gap-2 px-2 text-xs ${post.user_liked ? 'text-accent' : 'text-muted-foreground'}`} onClick={() => toggleLike(post.id, Boolean(post.user_liked))}><Heart className={`h-4 w-4 ${post.user_liked ? 'fill-current' : ''}`} />Curtir</Button><Button variant="ghost" size="sm" className="gap-2 px-2 text-xs text-muted-foreground" onClick={() => setCommentDialogPostId(post.id)}><MessageCircle className="h-4 w-4" />Comentar</Button><Button variant="ghost" size="sm" className="gap-2 px-2 text-xs text-muted-foreground" onClick={() => sharePost(post.id)}><Share2 className="h-4 w-4" />Compartilhar</Button></div></div>
+          </article>
+        ))}
       </div>
-
-      <CommentDialog
-        postId={commentDialogPostId || ""}
-        isOpen={!!commentDialogPostId}
-        onClose={() => setCommentDialogPostId(null)}
-      />
+      <CommentDialog postId={commentDialogPostId || ""} isOpen={Boolean(commentDialogPostId)} onClose={() => { setCommentDialogPostId(null); loadPosts(); }} />
     </div>
   );
 };

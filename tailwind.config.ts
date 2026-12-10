@@ -14,6 +14,11 @@ export default {
     },
     extend: {
       colors: {
+        sunshine: "hsl(var(--sunshine))",
+        "sunshine-soft": "hsl(var(--sunshine-soft))",
+        lilac: "hsl(var(--lilac))",
+        "lilac-soft": "hsl(var(--lilac-soft))",
+        "rose-soft": "hsl(var(--rose-soft))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

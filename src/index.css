@@ -2,188 +2,97 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    /* Portella Colors - Full Blue Palette */
-    --background: 210 50% 92%;
-    --foreground: 220 60% 15%;
-
-    --card: 210 45% 95%;
-    --card-foreground: 220 60% 15%;
-
-    --popover: 210 45% 95%;
-    --popover-foreground: 220 60% 15%;
-
-    /* Primary: Vibrant Medium Blue */
-    --primary: 215 75% 55%;
-    --primary-foreground: 210 50% 98%;
-    --primary-glow: 215 85% 65%;
-
-    /* Secondary: Light Blue */
-    --secondary: 210 60% 70%;
-    --secondary-foreground: 220 60% 15%;
-
-    /* Accent: Cyan Blue */
-    --accent: 195 75% 55%;
-    --accent-foreground: 210 50% 98%;
-
-    --muted: 215 35% 80%;
-    --muted-foreground: 220 40% 35%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 50% 98%;
-
-    --border: 215 40% 75%;
-    --input: 215 40% 75%;
-    --ring: 215 75% 55%;
-
-    --radius: 0.75rem;
-
-    /* Gradients - Blue vibes */
-    --gradient-orkut: linear-gradient(135deg, hsl(220 70% 35%), hsl(215 75% 55%));
-    --gradient-city: linear-gradient(180deg, hsl(210 60% 70%), hsl(215 75% 55%));
-    --gradient-shine: linear-gradient(90deg, transparent, hsl(195 75% 70% / 0.4), transparent);
-    
-    /* Time-based gradients */
-    --gradient-morning: linear-gradient(135deg, hsl(200 60% 85%), hsl(205 70% 75%));
-    --gradient-afternoon: linear-gradient(135deg, hsl(215 65% 60%), hsl(215 80% 50%));
-    --gradient-evening: linear-gradient(135deg, hsl(220 60% 40%), hsl(250 50% 35%));
-    --gradient-night: linear-gradient(135deg, hsl(230 50% 15%), hsl(235 45% 10%));
-
-    /* Shadows */
-    --shadow-card: 0 2px 8px hsl(220 40% 20% / 0.08);
-    --shadow-elevated: 0 8px 24px hsl(220 40% 20% / 0.12);
-    --shadow-glow: 0 0 24px hsl(195 75% 55% / 0.3);
-    
-    /* Badge colors */
-    --badge-poet: 250 60% 60%;
-    --badge-chronicler: 215 75% 55%;
-    --badge-humorist: 195 70% 55%;
-    --badge-star: 210 80% 60%;
-  }
-
-  .dark {
-    --background: 220 35% 12%;
-    --foreground: 210 25% 92%;
-
-    --card: 220 25% 16%;
-    --card-foreground: 210 25% 92%;
-
-    --popover: 220 25% 16%;
-    --popover-foreground: 210 25% 92%;
-
-    --primary: 215 75% 55%;
+    --background: 160 20% 96%;
+    --foreground: 170 17% 19%;
+    --card: 0 0% 100%;
+    --card-foreground: 170 17% 19%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 170 17% 19%;
+    --primary: 166 51% 29%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 215 85% 65%;
-
-    --secondary: 215 50% 50%;
-    --secondary-foreground: 0 0% 100%;
-
-    --accent: 195 80% 60%;
+    --primary-glow: 166 38% 46%;
+    --secondary: 163 31% 92%;
+    --secondary-foreground: 166 51% 27%;
+    --accent: 333 72% 49%;
     --accent-foreground: 0 0% 100%;
-
-    --muted: 220 20% 22%;
-    --muted-foreground: 210 15% 65%;
-
-    --destructive: 0 72% 51%;
+    --muted: 160 14% 94%;
+    --muted-foreground: 165 7% 45%;
+    --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 220 20% 24%;
-    --input: 220 20% 24%;
-    --ring: 215 75% 55%;
-
-    --shadow-card: 0 2px 8px hsl(220 40% 10% / 0.35);
-    --shadow-elevated: 0 8px 24px hsl(220 40% 10% / 0.55);
-    --shadow-glow: 0 0 32px hsl(195 75% 55% / 0.45);
+    --border: 160 15% 89%;
+    --input: 160 15% 87%;
+    --ring: 166 51% 29%;
+    --radius: 0.5rem;
+    --sunshine: 39 90% 57%;
+    --sunshine-soft: 43 90% 95%;
+    --lilac: 267 39% 55%;
+    --lilac-soft: 267 40% 96%;
+    --rose-soft: 333 70% 96%;
+    --gradient-orkut: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-city: linear-gradient(180deg, hsl(var(--secondary)), hsl(var(--background)));
+    --gradient-shine: linear-gradient(90deg, transparent, hsl(var(--primary) / .1), transparent);
+    --shadow-card: 0 2px 6px hsl(170 25% 20% / .025);
+    --shadow-elevated: 0 8px 28px hsl(170 25% 20% / .06);
+    --shadow-glow: 0 0 20px hsl(var(--primary) / .12);
+    --badge-poet: 267 39% 55%;
+    --badge-chronicler: 166 51% 29%;
+    --badge-humorist: 39 90% 57%;
+    --badge-star: 333 72% 49%;
   }
+  .dark {
+    --background: 165 10% 10%;
+    --foreground: 160 15% 94%;
+    --card: 165 9% 14%;
+    --card-foreground: 160 15% 94%;
+    --popover: 165 9% 14%;
+    --popover-foreground: 160 15% 94%;
+    --primary: 163 40% 62%;
+    --primary-foreground: 166 30% 12%;
+    --primary-glow: 163 40% 68%;
+    --secondary: 165 15% 21%;
+    --secondary-foreground: 163 40% 72%;
+    --accent: 333 78% 68%;
+    --accent-foreground: 333 40% 12%;
+    --muted: 165 8% 19%;
+    --muted-foreground: 160 6% 64%;
+    --border: 165 8% 24%;
+    --input: 165 8% 28%;
+    --ring: 163 40% 62%;
+    --sunshine-soft: 39 25% 18%;
+    --lilac-soft: 267 20% 20%;
+    --rose-soft: 333 20% 20%;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; margin: 0; font-family: 'Manrope', 'Segoe UI', sans-serif; font-size: 14px; letter-spacing: 0; }
+  button, input, textarea { font: inherit; }
+  h1, h2, h3, h4 { letter-spacing: 0; }
+  #root { min-height: 100vh; }
+  ::selection { background: hsl(var(--secondary)); color: hsl(var(--primary)); }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  html, body {
-    @apply bg-background text-foreground;
-    overflow-x: hidden !important;
-    width: 100%;
-    max-width: 100vw;
-    position: relative;
-  }
-
-  #root {
-    overflow-x: hidden !important;
-    width: 100%;
-    max-width: 100vw;
-  }
-
-  /* Prevent horizontal scroll on all containers */
-  .container {
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-
-  /* Force all direct children to respect viewport */
-  * {
-    max-width: 100vw;
-  }
-
-  /* But allow specific elements to be wider within their containers */
-  .container *, [class*="max-w-"] * {
-    max-width: 100%;
-  }
+@layer components {
+  .portella-layout { display: grid; grid-template-columns: 216px minmax(0, 1fr) 280px; gap: 28px; max-width: 1312px; margin: 0 auto; padding: 28px 32px 60px; }
+  .portella-wordmark { font-family: 'Trebuchet MS', sans-serif; font-size: 33px; font-weight: 700; line-height: 1; color: hsl(var(--primary)); }
+  .social-panel { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+  .social-caption { font-size: 11px; color: hsl(var(--muted-foreground)); }
+  .social-avatar { display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 50%; background: hsl(var(--secondary)); color: hsl(var(--primary)); font-weight: 700; object-fit: cover; }
+  .sidebar-link { display: flex; align-items: center; gap: 12px; width: 100%; justify-content: flex-start; height: 43px; padding: 0 12px; color: hsl(var(--muted-foreground)); font-size: 13px; font-weight: 500; }
+  .sidebar-link[data-active='true'] { background: hsl(var(--secondary)); color: hsl(var(--primary)); font-weight: 700; }
+  .feed-photo { width: 100%; max-height: 470px; object-fit: cover; aspect-ratio: 1.65; }
+  .community-tile { width: 48px; height: 48px; flex-shrink: 0; border-radius: 6px; object-fit: cover; }
+  .moment-ring { border: 2px solid hsl(var(--accent)); border-radius: 50%; padding: 3px; }
+  .welcome-banner { background: hsl(var(--secondary)); border-radius: 8px; position: relative; overflow: hidden; }
+  .welcome-stamp { transform: rotate(-12deg); color: hsl(var(--primary) / .20); }
 }
-
 @layer utilities {
-  /* Mobile-friendly container utilities */
-  .mobile-safe {
-    max-width: 100vw;
-    overflow-x: hidden;
-  }
-
-  /* Prevent text from causing overflow */
-  .text-wrap-safe {
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
-
-  /* Hide scrollbar but keep functionality */
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Force all grid and flex containers to respect viewport width */
-  @media (max-width: 768px) {
-    .grid, [class*="grid-cols"] {
-      max-width: 100vw;
-      overflow-x: hidden;
-    }
-
-    .flex, [class*="flex-"] {
-      max-width: 100vw;
-      overflow-x: hidden;
-    }
-
-    /* Ensure cards don't overflow */
-    [class*="Card"], .card {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
-    /* Fix container padding on mobile */
-    .container {
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-  }
+  .scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .text-wrap-safe { overflow-wrap: anywhere; }
+  .mobile-safe { max-width: 100%; }
 }
+@media (max-width: 1150px) { .portella-layout { grid-template-columns: 190px minmax(0, 1fr) 235px; gap: 20px; padding: 24px; } }
+@media (max-width: 1000px) { .portella-layout { grid-template-columns: 190px minmax(0, 1fr); } .portella-right { display: none; } }
+@media (max-width: 650px) { .portella-layout { display: block; padding: 18px 14px 80px; } .portella-left { display: none; } .portella-wordmark { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

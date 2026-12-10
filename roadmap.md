@@ -1,4 +1,3 @@
-- [x] Load and scope the 22 selected security findings.
-- [x] Replace only their unrestricted read policies with audience checks.
-- [x] Verify access rules with 28 passing tests and a clean selected-findings rescan.
-- [x] Confirm all 22 selected findings resolved and submit their status updates.
+- [ ] Remodelar a identidade visual e a navegação do Portella com inspiração no Orkut moderno.
+- [ ] Renovar o feed, Momentos e os painéis de amigos e comunidades, preservando os recursos existentes.
+- [ ] Verificar a experiência com e sem conta em telas grandes e pequenas.

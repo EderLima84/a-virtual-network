@@ -130,27 +130,26 @@ export default function Stories() {
   const handleUploadSuccess = () => {
     setShowUpload(false);
     loadStories();
-    toast.success('Story publicado!');
+    toast.success('Momento publicado!');
   };
 
   return (
     <>
-      <div className="flex gap-4 overflow-x-auto pb-4 px-4">
+      <div className="flex gap-5 overflow-x-auto pb-1 scrollbar-hide">
         {/* My story button */}
         <div className="flex flex-col items-center gap-2 flex-shrink-0">
-          <div
-            onClick={() => myStories.length > 0 ? handleStoryClick({
-              user_id: user!.id,
+          <Button variant="ghost" aria-label="Seu momento" className="relative h-auto p-0 hover:bg-transparent"
+            onClick={() => myStories.length > 0 && user ? handleStoryClick({
+              user_id: user.id,
               username: '',
-              display_name: 'Seu Story',
+              display_name: 'Seu momento',
               avatar_url: null,
               stories: myStories,
               hasViewed: false
             }) : setShowUpload(true)}
-            className="relative cursor-pointer"
           >
-            <div className={`p-1 rounded-full ${myStories.length > 0 ? 'bg-gradient-to-tr from-yellow-400 via-orange-500 to-pink-500' : 'bg-muted'}`}>
-              <Avatar className="h-16 w-16 border-2 border-background">
+            <div className={`p-[3px] rounded-full border-2 ${myStories.length > 0 ? 'border-accent' : 'border-dashed border-primary/25'}`}>
+              <Avatar className="h-14 w-14 border-2 border-background">
                 <AvatarImage src={user?.user_metadata?.avatar_url} />
                 <AvatarFallback>Você</AvatarFallback>
               </Avatar>
@@ -160,21 +159,21 @@ export default function Stories() {
                 <Plus className="h-4 w-4 text-primary-foreground" />
               </div>
             )}
-          </div>
+          </Button>
           <span className="text-xs text-center max-w-[70px] truncate">
-            {myStories.length > 0 ? 'Seu Story' : 'Adicionar'}
+            {myStories.length > 0 ? 'Seu momento' : 'Adicionar'}
           </span>
         </div>
 
         {/* Other users' stories */}
         {storyGroups.map(group => (
-          <div
+          <Button variant="ghost"
             key={group.user_id}
-            className="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer"
+            className="h-auto p-0 flex flex-col items-center gap-2 flex-shrink-0 hover:bg-transparent"
             onClick={() => handleStoryClick(group)}
           >
-            <div className={`p-1 rounded-full ${!group.hasViewed ? 'bg-gradient-to-tr from-yellow-400 via-orange-500 to-pink-500' : 'bg-muted'}`}>
-              <Avatar className="h-16 w-16 border-2 border-background">
+            <div className={`p-[3px] rounded-full border-2 ${!group.hasViewed ? 'border-accent' : 'border-border'}`}>
+              <Avatar className="h-14 w-14 border-2 border-background">
                 <AvatarImage src={group.avatar_url || undefined} />
                 <AvatarFallback>{group.display_name[0]}</AvatarFallback>
               </Avatar>
@@ -182,7 +181,7 @@ export default function Stories() {
             <span className="text-xs text-center max-w-[70px] truncate">
               {group.display_name}
             </span>
-          </div>
+          </Button>
         ))}
       </div>
 
